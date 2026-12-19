@@ -325,9 +325,9 @@ resSig.c<-res.c[which(res.c$padj<0.05),]
 datatable.c <- as.data.frame(resSig.c)
 head(resSig.c[order(resSig.c$log2FoldChange),])
 
-res2.c <- results(deseq2Data.c, pAdjustMethod = "none", alpha = 0.01)
+res2.c <- results(deseq2Data.c, pAdjustMethod = "none", alpha = 0.005)
 summary(res2.c)
-resSig2.c<-res2.c[which(res2.c$padj<0.01),]
+resSig2.c<-res2.c[which(res2.c$padj<0.005),]
 datatable2.c <- as.data.frame(resSig2.c)
 head(resSig2.c[order(resSig2.c$log2FoldChange),])
 
@@ -351,7 +351,7 @@ datatableUvsN <- as.data.frame(resSigUvsN)
 
 resUvsN.2 <- results(deseq2Data, pAdjustMethod = "BH", alpha = 0.05)
 summary(resUvsN.2)
-resSigUvsN.2<-resUvsN.2[which(resUvsN.2$padj<0.01),]
+resSigUvsN.2<-resUvsN.2[which(resUvsN.2$padj<0.005),]
 head(resSigUvsN.2[order(resSigUvsN.2$log2FoldChange),])
 datatableUvsN.2 <- as.data.frame(resSigUvsN.2)
 
@@ -362,9 +362,9 @@ resSigOvsN<-resOvsN[which(resOvsN$padj<0.05),]
 datatableOvsN <- as.data.frame(resSigOvsN)
 head(resSigOvsN[order(resSigOvsN$log2FoldChange),])
 
-resOvsN.2 <- results(deseq2Data, contrast=c("Type","obese","normal"), pAdjustMethod = "none", alpha = 0.01)
+resOvsN.2 <- results(deseq2Data, contrast=c("Type","obese","normal"), pAdjustMethod = "none", alpha = 0.005)
 summary(resOvsN.2)
-resSigOvsN.2<-resOvsN.2[which(resOvsN.2$padj<0.01),]
+resSigOvsN.2<-resOvsN.2[which(resOvsN.2$padj<0.005),]
 head(resSigOvsN.2[order(resSigOvsN.2$log2FoldChange),])
 datatableOvsN.2 <- as.data.frame(resSigOvsN.2)
 
@@ -373,9 +373,9 @@ summary(resOWvsN)
 resSigOWvsN<-resOWvsN[which(resOWvsN$padj<0.05),]
 datatableOWvsN <- as.data.frame(resSigOWvsN)
 
-resOWvsN.2 <- results(deseq2Data, contrast=c("Type","overweight","normal"), pAdjustMethod = "none", alpha = 0.01)
+resOWvsN.2 <- results(deseq2Data, contrast=c("Type","overweight","normal"), pAdjustMethod = "none", alpha = 0.005)
 summary(resOWvsN.2)
-resSigOWvsN.2<-resOWvsN.2[which(resOWvsN.2$padj<0.01),]
+resSigOWvsN.2<-resOWvsN.2[which(resOWvsN.2$padj<0.005),]
 head(resSigOWvsN.2[order(resSigOWvsN.2$log2FoldChange),])
 datatableOWvsN.2 <- as.data.frame(resSigOWvsN.2)
 
@@ -385,8 +385,8 @@ rownames(sampleData2) <- sampleData2[,1]
 sampleData2 <- sampleData2[,-(1:1)]
 
 deseq2Data2 <- DESeqDataSetFromMatrix(countData=adjusted_counts, 
-                                     colData=sampleData2, 
-                                     design= ~ Age + Method + Sex + Type)
+                                      colData=sampleData2, 
+                                      design= ~ Age + Method + Sex + Type)
 
 deseq2Data2$Type<-relevel(deseq2Data2$Type,"normal")
 
@@ -398,9 +398,9 @@ resSigOvsN<-resOvsN[which(resOvsN$padj<0.05),]
 datatableOvsN <- as.data.frame(resSigOvsN)
 head(resSigOvsN[order(resSigOvsN$log2FoldChange),])
 
-res2OvsN.2 <- results(deseq2Data2, contrast=c("Type","weight","normal"), pAdjustMethod = "none", alpha = 0.01)
+res2OvsN.2 <- results(deseq2Data2, contrast=c("Type","weight","normal"), pAdjustMethod = "none", alpha = 0.005)
 summary(res2OvsN.2)
-res2SigOvsN.2<-res2OvsN.2[which(res2OvsN.2$padj<0.01),]
+res2SigOvsN.2<-res2OvsN.2[which(res2OvsN.2$padj<0.005),]
 head(res2SigOvsN.2[order(res2SigOvsN.2$log2FoldChange),])
 datatable2OvsN.2 <- as.data.frame(res2SigOvsN.2)
 
@@ -411,7 +411,7 @@ library(ggrepel)
 
 
 negLogPvalue.c <- -log10(resUvsN.2$pvalue)
-thres <- -log10(0.01)
+thres <- -log10(0.005)
 Significant.c <- (negLogPvalue.c >= thres)
 resUvsN.2 <- cbind(resUvsN.2,negLogPvalue.c,Significant.c)
 
@@ -419,99 +419,56 @@ resUvsN.2$log2FoldChange <- as.numeric(resUvsN.2$log2FoldChange)
 resUvsN.2$Significant.c <- as.numeric(resUvsN.2$Significant.c)
 resUvsN.2 <- data.frame(resUvsN.2)
 resUvsN.2$Expression <- "NO"
-resUvsN.2$Expression[resUvsN.2$log2FoldChange > 0 & resUvsN.2$pvalue < 0.01] <- "UP"
-resUvsN.2$Expression[resUvsN.2$log2FoldChange < 0 & resUvsN.2$pvalue < 0.01] <- "DOWN"
+resUvsN.2$Expression[resUvsN.2$log2FoldChange > 0 & resUvsN.2$pvalue < 0.005] <- "UP"
+resUvsN.2$Expression[resUvsN.2$log2FoldChange < 0 & resUvsN.2$pvalue < 0.005] <- "DOWN"
 
-remove1 <- resUvsN.2 
-remove1 <- remove1[-which(rownames(remove1) == "TUBD1"), ]
-remove1 <- remove1[-which(rownames(remove1) == "DONSON"), ]
-
-scatter.c <- ggplot(remove1, aes(log2FoldChange, negLogPvalue.c, col = Expression)) +
-                    geom_point(size = 2) + labs(color = 'Gene Expression') + xlab(bquote(~log[2]*"Fold Change")) + ylab(bquote(~-log[10]*"P Value")) +
-                    theme_set(theme_classic(base_size = 15) +
-                                theme(
-                                  axis.title.y = element_text(face = "bold", margin = margin(0,20,0,0), size = rel(1.1), color = 'black'),
-                                  axis.title.x = element_text(hjust = 0.5, face = "bold", margin = margin(20,0,0,0), size = rel(1.1), color = 'black'),
-                                  plot.title = element_text(hjust = 0.5))) + geom_hline(yintercept = -log10(0.01), col = "gray", linetype = 'dashed') + 
-                    scale_color_manual(values = c("blue", "grey", "red"), labels = c("Downregulated", "Not significant", "Upregulated")) + scale_x_continuous(breaks = seq(-2, 2, 0.5)) + scale_y_continuous(breaks = seq(0, 7, 1))
 
 ##GO Analysis 
 ##GOseq 
- 
-genes2.c <- resSig2.c$pvalue < 0.01
+
+genes2.c <- resSig2.c$pvalue < 0.005
 names(genes2.c) <- rownames(resSigOvsN)
 head(genes2.c)
 pwf <- nullp(genes2.c, "hg19", "geneSymbol")
 go.results2.c <- goseq(pwf,"hg19", "geneSymbol")
-top20pathways.c <-go.results2.c[1:20,]
-neglogP.c <- -log10(top20pathways.c$over_represented_pvalue)
-top20pathways.c <- cbind(top20pathways.c, neglogP.c)
-ggplot(top20pathways.c, aes(x = reorder(term, + neglogP.c), y= neglogP.c)) + geom_bar(stat="identity") +theme_light() + coord_flip() + ylab("-logP")
 
-genes2.c <- datatable2.c$pvalue < 0.01
+genes2.c <- datatable2.c$pvalue < 0.005
 names(genes2.c) <- rownames(datatable.c)
 head(genes2.c)
 pwf <- nullp(genes2.c, "hg19", "geneSymbol")
 go.results2.c <- goseq(pwf,"hg38", "geneSymbol")
-top20pathways.c <-go.results2.c[1:20,]
-neglogP.c <- -log10(top20pathways.c$over_represented_pvalue)
-top20pathways.c <- cbind(top20pathways.c, neglogP.c)
-ggplot(top20pathways.c, aes(x = reorder(term, + neglogP.c), y= neglogP.c)) + geom_bar(stat="identity") +theme_light() + coord_flip() + ylab("-logP")
 
 ##continuous
-genes2.c <- res2.c$pvalue < 0.01
+genes2.c <- res2.c$pvalue < 0.005
 names(genes2.c) <- rownames(res2.c)
 head(genes2.c)
 pwf.c <- nullp(genes2.c, "hg19", "geneSymbol")
 go.results2.c <- goseq(pwf,"hg38", "geneSymbol")
-top10pathways.c <-go.results2.c[1:10,]
-neglogP.c <- -log10(top10pathways.c$over_represented_pvalue)
-top10pathways.c <- cbind(top10pathways.c, neglogP.c)
-ggplot(top10pathways.c, aes(x = reorder(term, + neglogP.c), y= neglogP.c)) + geom_bar(stat="identity") +theme_light(base_size = 22) + coord_flip() + ylab("-logP") + xlab("GO Pathway")
 
 ##Underweight
 resUvsN.2 <- na.omit(resUvsN.2)
-genesUvsN <- resUvsN.2$pvalue < 0.01
+genesUvsN <- resUvsN.2$pvalue < 0.005
 names(genesUvsN) <- rownames(resUvsN.2)
 head(genesUvsN)
 pwf.UvsN <- nullp(genesUvsN, "hg19", "geneSymbol")
 go.resultsUvsN <- goseq(pwf.UvsN,"hg38", "geneSymbol")
-top10pathwaysUvsN <-go.resultsUvsN[1:10,]
-neglogP.UvsN <- -log10(top10pathwaysUvsN$over_represented_pvalue)
-top10pathwaysUvsN <- cbind(top10pathwaysUvsN, neglogP.UvsN)
-ggplot(top10pathwaysUvsN, aes(x = reorder(term, + neglogP.UvsN), y= neglogP.UvsN)) + geom_bar(stat="identity") +theme_light(base_size = 22) + coord_flip() + ylab("-logP") + xlab("GO Pathway")
 
 ##Overweight
 resOWvsN.2 <- na.omit(resOWvsN.2)
-genesOWvsN <- resOWvsN.2$pvalue < 0.01
+genesOWvsN <- resOWvsN.2$pvalue < 0.005
 names(genesOWvsN) <- rownames(resOWvsN.2)
 head(genesOWvsN)
 pwf.OWvsN <- nullp(genesOWvsN, "hg19", "geneSymbol")
 go.resultsOWvsN <- goseq(pwf.OWvsN,"hg38", "geneSymbol")
-top10pathwaysOWvsN <-go.resultsOWvsN[1:10,]
-neglogP.OWvsN <- -log10(top10pathwaysOWvsN$over_represented_pvalue)
-top10pathwaysOWvsN <- cbind(top10pathwaysOWvsN, neglogP.OWvsN)
-ggplot(top10pathwaysOWvsN, aes(x = reorder(term, + neglogP.OWvsN), y= neglogP.OWvsN)) + geom_bar(stat="identity") +theme_light(base_size = 22) + coord_flip() + ylab("-logP") + xlab("GO Pathway")
 
 ##Obese
 resOvsN.2 <- na.omit(resOvsN.2)
-genesOvsN <- resOvsN.2$pvalue < 0.01
+genesOvsN <- resOvsN.2$pvalue < 0.005
 names(genesOvsN) <- rownames(resOvsN.2)
 head(genesOvsN)
 pwf.OvsN <- nullp(genesOvsN, "hg19", "geneSymbol")
 go.resultsOvsN <- goseq(pwf.OvsN,"hg38", "geneSymbol")
-top10pathwaysOvsN <-go.resultsOvsN[1:10,]
-neglogP.OvsN <- -log10(top10pathwaysOvsN$over_represented_pvalue)
-top10pathwaysOvsN <- cbind(top10pathwaysOvsN, neglogP.OvsN)
-ggplot(top10pathwaysOvsN, aes(x = reorder(term, + neglogP.OvsN), y= neglogP.OvsN)) + geom_bar(stat="identity") +theme_light(base_size = 22) + coord_flip() + ylab("-logP") + xlab("GO Pathway")
 
-##significant pathways 
-enriched.GO <- go.results2.c$category[p.adjust(go.results2.c$over_represented_pvalue, method="BH")<.1]
-FDR <- p.adjust(go.results2.c$over_represented_pvalue, method="BH")
-min(go.results2.c$over_represented_pvalue)
-print(FDR)
-pvalues <- go.results2.c$over_represented_pvalue
- 
 
 ##KEGG Analysis
 ##pathway 
@@ -713,7 +670,7 @@ summary(decideTests(fit2, adjust="BH",p.value = 0.05))
 topTable(fit2,coef=1)     
 topTable(fit2,coef=1,adjust="none")                         
 results<-decideTests(fit2)
-summary(decideTests(fit2, adjust="none",p.value = 0.01))
+summary(decideTests(fit2, adjust="none",p.value = 0.005))
 
 ##OWvsN
 DE <- topTable(fit2, adjust="none", p.value = 100, n=Inf, coef=1)
@@ -745,7 +702,7 @@ summary(decideTests(fit5, adjust="BH",p.value = 0.05))
 topTable(fit5,coef=1)     
 topTable(fit5,coef=1,adjust="none")                         
 results<-decideTests(fit5)
-summary(decideTests(fit5, adjust="none",p.value = 0.01))
+summary(decideTests(fit5, adjust="none",p.value = 0.005))
 
 DE.3 <- topTable(fit5, adjust="none", p.value = 100, n=Inf, coef=1)
 
@@ -756,140 +713,59 @@ colnames(design1)
 fit3<-lmFit(total,design1)      
 fit3<-eBayes(fit3)
 summary(decideTests(fit3, adjust="BH", p.value = 0.05))
-summary(decideTests(fit3, adjust="none", p.value = 0.01))
+summary(decideTests(fit3, adjust="none", p.value = 0.005))
 topTable(fit3, adjust="none", p.value = 0.01)  
 DE.c <- topTable(fit3, adjust="none", p.value = 100, n=Inf, coef=1)
 DE.c <- cbind(rownames(DE.c),DE.c)
 
 
 ## GO analysis 
-library("goseq")
-library("tidyverse")
-genes2.c <- DE.c$P.Value < 0.01
-names(genes2.c) <- rownames(DE.c)
-head(genes2.c)
-pwf <- nullp(genes2.c, "hg19", "geneSymbol")
-go.results2.c <- goseq(pwf,"hg19", "geneSymbol")
-top20pathways.c <-go.results2.c[1:59,]
-neglogP.c <- -log10(top20pathways.c$over_represented_pvalue)
-top20pathways.c <- cbind(top20pathways.c, neglogP.c)
-ggplot(top20pathways.c, aes(x = reorder(term, + neglogP.c), y= neglogP.c)) + geom_bar(stat="identity") +theme_light() + coord_flip() + ylab("-logP")
+library(clusterProfiler)
+library(org.Hs.eg.db)
 
+genes <- rownames(resSig2.c)
 
-##OWvsN
-genesOW <- DE$P.Value < 0.01
-names(genesOW) <- rownames(DE)
-head(genesOW)
-pwf.OW <- nullp(genesOW, "hg19", "geneSymbol")
-go.resultsOW <- goseq(pwf.OW,"hg19", "geneSymbol")
-top20pathwaysOW <-go.resultsOW[1:60,]
+GO_results <- enrichGO(
+  gene = genes,
+  OrgDb = org.Hs.eg.db,
+  keyType = "SYMBOL",
+  ont = "BP",
+  pAdjustMethod = "none",
+  pvalueCutoff = 0.005,
+)
 
-##OvsN
-genesO <- DE.2$P.Value < 0.01
-names(genesO) <- rownames(DE.2)
-head(genesO)
-pwf.O <- nullp(genesO, "hg19", "geneSymbol")
-go.resultsO <- goseq(pwf.O,"hg19", "geneSymbol")
-top20pathwaysO <-go.resultsO[1:57,]
+GO_all <- as.data.frame(GO_results)
 
-## Kegg analysis 
-library(gage)
-library(pathview)
-library(ensembldb)
-library(biomaRt)
-library("AnnotationDbi")
-library("org.Hs.eg.db")
-library(gageData)
-data(kegg.sets.hs)
-data(sigmet.idx.hs)
-kegg.sets.hs = kegg.sets.hs[sigmet.idx.hs]
-head(kegg.sets.hs, 3)
+# KEGG analysis 
+library(clusterProfiler)
+library(org.Hs.eg.db)
 
-##OWvsN 
-DE$symbol <- mapIds(org.Hs.eg.db,
-                    keys=row.names(DE),
-                    column="SYMBOL",
-                    keytype="ALIAS",
-                    multiVals="first")
-DE$entrez <- mapIds(org.Hs.eg.db,
-                    keys=row.names(DE),
-                    column="ENTREZID",
-                    keytype="ALIAS",
-                    multiVals="first")
+# Select nominally significant genes
+DE_sig <- DE[which(DE$P.Value < 0.005), ]
 
+# Convert gene symbols to Entrez IDs
+gene_mapping <- bitr(
+  rownames(DE_sig),
+  fromType = "SYMBOL",
+  toType = "ENTREZID",
+  OrgDb = org.Hs.eg.db
+)
 
+# KEGG over-representation analysis
+KEGG_results <- enrichKEGG(
+  gene = unique(gene_mapping$ENTREZID),
+  organism = "hsa",
+  keyType = "ncbi-geneid",
+  pAdjustMethod = "BH",
+  pvalueCutoff = 1,
+  qvalueCutoff = 1
+)
 
-foldchangesDE <- DE$logFC
-names(foldchangesDE) = DE$entrez
-head(foldchangesDE)
+# Complete results
+KEGG_all <- as.data.frame(KEGG_results)
 
-keggresDE <- gage(foldchangesDE, gsets=kegg.sets.hs, same.dir=TRUE)
-
-attributes(keggresUvsN)
-head(keggresUvsN$lesser)
-
-uppathwaysDE <- data.frame(id=rownames(keggresDE$greater), keggresDE$greater)
-head(pathwaysUvsN)
-
-downpathwaysDE <- data.frame(id=rownames(keggresDE$less), keggresDE$less)
-
-FDR <- p.adjust(downpathwaysDE$p.val, method="BH")
-
-##OvsN 
-DE.2$symbol <- mapIds(org.Hs.eg.db,
-                      keys=row.names(DE.2),
-                      column="SYMBOL",
-                      keytype="ALIAS",
-                      multiVals="first")
-DE.2$entrez <- mapIds(org.Hs.eg.db,
-                      keys=row.names(DE.2),
-                      column="ENTREZID",
-                      keytype="ALIAS",
-                      multiVals="first")
-
-
-
-foldchangesDE.2 <- DE.2$logFC
-names(foldchangesDE.2) = DE.2$entrez
-head(foldchangesDE.2)
-
-keggresDE.2 <- gage(foldchangesDE.2, gsets=kegg.sets.hs, same.dir=TRUE)
-
-
-uppathwaysDE.2 <- data.frame(id=rownames(keggresDE.2$greater), keggresDE.2$greater)
-head(pathwaysUvsN)
-
-downpathwaysDE.2 <- data.frame(id=rownames(keggresDE.2$less), keggresDE.2$less)
-
-FDR <- p.adjust(uppathwaysDE.2$p.val, method="BH")
-
-##continuous
-DE.3$symbol <- mapIds(org.Hs.eg.db,
-                      keys=row.names(DE.3),
-                      column="SYMBOL",
-                      keytype="ALIAS",
-                      multiVals="first")
-DE.3$entrez <- mapIds(org.Hs.eg.db,
-                      keys=row.names(DE.3),
-                      column="ENTREZID",
-                      keytype="ALIAS",
-                      multiVals="first")
-
-
-
-foldchangesDE.3 <- DE.3$logFC
-names(foldchangesDE.3) = DE.3$entrez
-head(foldchangesDE.3)
-
-keggresDE.3 <- gage(foldchangesDE.3, gsets=kegg.sets.hs, same.dir=TRUE)
-
-
-uppathwaysDE.3 <- data.frame(id=rownames(keggresDE.3$greater), keggresDE.3$greater)
-head(pathwaysUvsN)
-
-downpathwaysDE.3 <- data.frame(id=rownames(keggresDE.3$less), keggresDE.3$less)
-
-FDR <- p.adjust(downpathwaysDE.3$p.val, method="BH")
+# Nominally enriched pathways
+KEGG_nominal <- subset(KEGG_all, pvalue < 0.005)
 
 ##PPI Analysis
 library(STRINGdb)
@@ -925,9 +801,775 @@ cytoscapePing()
 createNetworkFromIgraph(ppi_network, "PPI Network")
 
 
+##Heatmaps
+make_status_matrix <- function(results, groups) {
+  
+  # Identify all nominally significant genes
+  genes <- unique(unlist(lapply(
+    results[groups], function(x) {
+      x$Gene[which(x$PValue < threshold)]
+    }
+  ), use.names = FALSE))
+  
+  if (length(genes) == 0) {
+    stop("No nominally significant genes.")
+  }
+  
+  # Create association matrix
+  mat <- matrix(
+    NA_real_,
+    nrow = length(genes),
+    ncol = length(groups),
+    dimnames = list(genes, groups)
+  )
+  
+  for (group in groups) {
+    
+    df <- results[[group]]
+    
+    idx <- match(genes, df$Gene)
+    
+    p <- df$PValue[idx]
+    fc <- df$log2FC[idx]
+    
+    # Not nominally significant
+    mat[!is.na(p) & p >= threshold, group] <- 0
+    
+    # Significant positive associations
+    mat[!is.na(p) & p < threshold &
+          !is.na(fc) & fc > 0, group] <- 1
+    
+    # Significant negative associations
+    mat[!is.na(p) & p < threshold &
+          !is.na(fc) & fc < 0, group] <- -1
+  }
+  
+  if (anyNA(mat)) {
+    stop("Resolve missing or unclassifiable estimates.")
+  }
+  
+  return(mat)
+}
 
 
+# Function to generate heatmaps
+
+plot_status_heatmap <- function(mat, filename) {
+  
+  pheatmap(
+    mat,
+    color = c("#377EB8", "#D9D9D9", "#D73027"),
+    breaks = c(-1.5, -0.5, 0.5, 1.5),
+    
+    scale = "none",
+    
+    cluster_rows = nrow(mat) > 1,
+    cluster_cols = FALSE,
+    
+    clustering_distance_rows = "euclidean",
+    clustering_method = "complete",
+    
+    border_color = "white",
+    
+    legend_breaks = c(-1, 0, 1),
+    
+    legend_labels = c(
+      "Negative (p<0.005)",
+      "Not significant",
+      "Positive (p<0.005)"
+    ),
+    
+    fontsize = 10,
+    fontsize_row = 5,
+    fontsize_col = 10,
+    
+    angle_col = "270",
+    
+    cellwidth = 38,
+    cellheight = 13.31,
+    
+    main = "Maternal BMI: significant association patterns",
+    
+    filename = filename,
+    width = 7.5,
+    height = (13.31 * nrow(mat) + 85) / 72
+  )
+}
 
 
+# FIGURE 1A: RNA-seq heatmap
 
+RNA_mat <- make_status_matrix(
+  RNAseq$full,
+  rna_groups
+)
+
+plot_status_heatmap(
+  RNA_mat,
+  "RNAseq_heatmap_all_genes.pdf"
+)
+
+
+# FIGURE 1B: Microarray heatmap
+
+MA_mat <- make_status_matrix(
+  Microarray$full,
+  ma_groups
+)
+
+plot_status_heatmap(
+  MA_mat,
+  "Microarray_heatmap_all_genes.pdf"
+)
+
+
+# Verify number of genes and significant associations
+
+nrow(RNA_mat)
+colSums(RNA_mat != 0)
+
+nrow(MA_mat)
+colSums(MA_mat != 0)
+
+
+############################################################
+# FIGURE 2: UPSET PLOTS
+############################################################
+
+library(UpSetR)
+
+# Nominal significance threshold
+threshold <- 0.005
+
+############################################################
+# FIGURE 2A: RNA-seq
+############################################################
+
+# Identify nominally significant genes
+RNAseq_genes <- list(
+  
+  Underweight = unique(
+    RNAseq$full$Underweight$Gene[
+      which(RNAseq$full$Underweight$PValue < threshold)
+    ]
+  ),
+  
+  Overweight = unique(
+    RNAseq$full$Overweight$Gene[
+      which(RNAseq$full$Overweight$PValue < threshold)
+    ]
+  ),
+  
+  Obese = unique(
+    RNAseq$full$Obese$Gene[
+      which(RNAseq$full$Obese$PValue < threshold)
+    ]
+  ),
+  
+  Continuous = unique(
+    RNAseq$full$Continuous$Gene[
+      which(RNAseq$full$Continuous$PValue < threshold)
+    ]
+  )
+)
+
+# Generate RNA-seq UpSet plot
+pdf("Figure2A_RNAseq_UpSet.pdf", width = 8, height = 5)
+
+upset(
+  fromList(RNAseq_genes),
+  
+  sets = c("Underweight", "Overweight",
+           "Obese", "Continuous"),
+  
+  nsets = 4,
+  nintersects = NA,
+  
+  keep.order = TRUE,
+  order.by = "freq",
+  decreasing = TRUE,
+  
+  mainbar.y.label = "Number of genes",
+  sets.x.label = "Genes per BMI analysis",
+  
+  main.bar.color = "#3B3B3B",
+  sets.bar.color = "#3B3B3B",
+  matrix.color = "#3B3B3B",
+  
+  shade.color = "grey90",
+  shade.alpha = 0.5,
+  
+  point.size = 2,
+  line.size = 0.6,
+  
+  mb.ratio = c(0.75, 0.25),
+  
+  show.numbers = "yes",
+  text.scale = 1
+)
+
+dev.off()
+
+
+############################################################
+# FIGURE 2B: MICROARRAY
+############################################################
+
+# Identify nominally significant genes
+Microarray_genes <- list(
+  
+  Overweight = unique(
+    Microarray$full$Overweight$Gene[
+      which(Microarray$full$Overweight$PValue < threshold)
+    ]
+  ),
+  
+  Obese = unique(
+    Microarray$full$Obese$Gene[
+      which(Microarray$full$Obese$PValue < threshold)
+    ]
+  ),
+  
+  Continuous = unique(
+    Microarray$full$Continuous$Gene[
+      which(Microarray$full$Continuous$PValue < threshold)
+    ]
+  )
+)
+
+# Generate microarray UpSet plot
+pdf("Figure2B_Microarray_UpSet.pdf", width = 8, height = 5)
+
+upset(
+  fromList(Microarray_genes),
+  
+  sets = c("Overweight", "Obese", "Continuous"),
+  
+  nsets = 3,
+  nintersects = NA,
+  
+  keep.order = TRUE,
+  order.by = "freq",
+  decreasing = TRUE,
+  
+  mainbar.y.label = "Number of genes",
+  sets.x.label = "Genes per BMI analysis",
+  
+  main.bar.color = "#3B3B3B",
+  sets.bar.color = "#3B3B3B",
+  matrix.color = "#3B3B3B",
+  
+  shade.color = "grey90",
+  shade.alpha = 0.5,
+  
+  point.size = 2,
+  line.size = 0.6,
+  
+  mb.ratio = c(0.75, 0.25),
+  
+  show.numbers = "yes",
+  text.scale = 1
+)
+
+dev.off()
+
+
+############################################################
+# COMPARISON OF RNA-seq AND MICROARRAY GENES
+############################################################
+
+# Combine nominally significant genes across BMI analyses
+RNAseq_all <- unique(unlist(RNAseq_genes))
+
+Microarray_all <- unique(unlist(Microarray_genes))
+
+# Identify overlapping genes between platforms
+overlapping_genes <- intersect(
+  RNAseq_all,
+  Microarray_all
+)
+
+print(overlapping_genes)
+
+length(overlapping_genes)
+
+
+############################################################
+# VERIFY GENE COUNTS
+############################################################
+
+# Number of genes per BMI analysis
+sapply(RNAseq_genes, length)
+
+sapply(Microarray_genes, length)
+
+# Total unique genes
+length(RNAseq_all)
+
+length(Microarray_all)
+
+
+##Bubble Plots 
+############################################################
+# FIGURE 3: GO BIOLOGICAL PROCESS ENRICHMENT BUBBLE PLOTS
+############################################################
+
+library(ggplot2)
+library(ggrepel)
+library(gridExtra)
+library(grid)
+
+threshold <- 0.005
+
+
+############################################################
+# CALCULATE GO DIRECTIONALITY Z-SCORES
+############################################################
+
+prepare_GO <- function(GO, results) {
+  
+  # Retain nominally enriched GO terms
+  GO <- GO[which(GO$pvalue < threshold), , drop = FALSE]
+  
+  GO$Up <- integer(nrow(GO))
+  GO$Down <- integer(nrow(GO))
+  
+  for (i in seq_len(nrow(GO))) {
+    
+    # Identify genes contributing to each GO term
+    genes <- unique(strsplit(
+      as.character(GO$geneID[i]),
+      "/",
+      fixed = TRUE
+    )[[1]])
+    
+    # Identify corresponding BMI analysis
+    group <- as.character(GO$BMI_analysis[i])
+    
+    df <- results[[group]]
+    
+    # Obtain log2 fold changes
+    fc <- df$log2FC[match(genes, df$Gene)]
+    
+    # Verify gene identifiers and counts
+    if (length(genes) != GO$Count[i] ||
+        any(!is.finite(fc))) {
+      
+      stop("Gene identifier or GO gene count mismatch.")
+    }
+    
+    # Number of genes with increased expression
+    GO$Up[i] <- sum(fc > 0)
+    
+    # Number of genes with decreased expression
+    GO$Down[i] <- sum(fc < 0)
+  }
+  
+  # Calculate GO directionality z-score
+  GO$Zscore <-
+    (GO$Up - GO$Down) / sqrt(GO$Count)
+  
+  # Calculate negative log10 of unadjusted p-value
+  GO$negLogP <- -log10(
+    pmax(GO$pvalue, .Machine$double.xmin)
+  )
+  
+  return(GO)
+}
+
+
+############################################################
+# PREPARE GO RESULTS
+############################################################
+
+# RNA-seq results
+
+GO_RNAseq <- prepare_GO(
+  RNAseq_ORA$GO_all,
+  RNAseq$full
+)
+
+
+# Microarray results
+
+GO_Microarray <- prepare_GO(
+  Microarray_ORA$GO_all,
+  Microarray$full
+)
+
+
+############################################################
+# DEFINE BMI COLOURS
+############################################################
+
+BMI_colors <- c(
+  
+  "Continuous" = "#4C78A8",
+  
+  "Underweight" = "#FF983B",
+  
+  "Overweight" = "#338A38",
+  
+  "Obese" = "#AC3C7E"
+  
+)
+
+
+############################################################
+# SELECT GO TERMS LABELLED IN FIGURE 3A: RNA-seq
+############################################################
+
+RNAseq_labels <- c(
+  
+  "GO:0002407",
+  "GO:0010810",
+  "GO:0019221",
+  "GO:0070207",
+  "GO:0070206",
+  "GO:0070584",
+  "GO:0006883",
+  "GO:0019218",
+  "GO:0046890",
+  "GO:0001570",
+  "GO:0048568",
+  "GO:0031644",
+  "GO:0043951",
+  "GO:0030003",
+  "GO:0045861",
+  "GO:0032069",
+  "GO:0032103",
+  "GO:0060337"
+  
+)
+
+
+############################################################
+# SELECT GO TERMS LABELLED IN FIGURE 3B: MICROARRAY
+############################################################
+
+Microarray_labels <- c(
+  
+  "GO:0006405",
+  "GO:0006913",
+  "GO:0007632",
+  "GO:0008542",
+  "GO:0032465",
+  "GO:0034260",
+  "GO:0045933",
+  "GO:0045987",
+  "GO:0046427",
+  "GO:0051168",
+  "GO:0051169",
+  "GO:0051346",
+  "GO:0060155",
+  "GO:1901623",
+  "GO:1904894"
+  
+)
+
+
+############################################################
+# BUBBLE PLOT FUNCTION
+############################################################
+
+make_bubble_plot <- function(data, selected_terms,
+                             panel, size_breaks) {
+  
+  data$BMI_analysis <- factor(
+    
+    data$BMI_analysis,
+    
+    levels = c(
+      "Continuous",
+      "Underweight",
+      "Overweight",
+      "Obese"
+    )
+  )
+  
+  # Select GO terms to label
+  label_data <- data[
+    data$ID %in% selected_terms, , drop = FALSE
+  ]
+  
+  ggplot(
+    data,
+    aes(
+      x = Zscore,
+      y = negLogP
+    )
+  ) +
+    
+    # Vertical reference line at zero
+    geom_vline(
+      xintercept = 0,
+      linetype = "dashed",
+      colour = "grey60",
+      linewidth = 0.4
+    ) +
+    
+    # Bubble size represents number of genes
+    # Bubble colour represents BMI analysis
+    geom_point(
+      aes(
+        size = Count,
+        fill = BMI_analysis
+      ),
+      shape = 21,
+      colour = "grey35",
+      alpha = 0.75,
+      stroke = 0.3
+    ) +
+    
+    # Label selected GO identifiers
+    geom_text_repel(
+      
+      data = label_data,
+      
+      aes(label = ID),
+      
+      size = 2.8,
+      colour = "black",
+      max.overlaps = Inf,
+      box.padding = 0.2,
+      point.padding = 0.1,
+      segment.colour = NA,
+      seed = 1
+    ) +
+    
+    # BMI colours
+    scale_fill_manual(
+      values = BMI_colors,
+      drop = TRUE
+    ) +
+    
+    # Bubble size scale
+    scale_size_continuous(
+      range = c(3, 9),
+      breaks = size_breaks
+    ) +
+    
+    # Axis and legend labels
+    labs(
+      
+      x = "GO Directionality Z-score",
+      
+      y = expression(
+        -log[10]("unadjusted p-value")
+      ),
+      
+      size = "Genes in GO term",
+      
+      fill = "BMI analysis",
+      
+      tag = panel
+    ) +
+    
+    # Legend formatting
+    guides(
+      
+      size = guide_legend(
+        order = 1,
+        override.aes = list(
+          fill = "white",
+          alpha = 1
+        )
+      ),
+      
+      fill = guide_legend(
+        order = 2,
+        override.aes = list(
+          size = 3,
+          alpha = 1
+        )
+      )
+    ) +
+    
+    theme_bw(base_size = 11) +
+    
+    theme(
+      
+      panel.grid.minor = element_blank(),
+      
+      panel.grid.major = element_line(
+        colour = "grey90"
+      ),
+      
+      panel.border = element_rect(
+        colour = "grey50",
+        linewidth = 0.4
+      ),
+      
+      legend.position = "bottom",
+      
+      legend.box = "horizontal",
+      
+      legend.title = element_text(size = 9),
+      
+      legend.text = element_text(size = 8),
+      
+      axis.title = element_text(size = 10),
+      
+      axis.text = element_text(size = 8),
+      
+      plot.tag = element_text(size = 18)
+    )
+}
+
+
+############################################################
+# FIGURE 3A: RNA-seq
+############################################################
+
+Figure3A <- make_bubble_plot(
+  
+  data = GO_RNAseq,
+  
+  selected_terms = RNAseq_labels,
+  
+  panel = "A",
+  
+  size_breaks = c(2, 4, 6, 8)
+  
+) +
+  
+  scale_x_continuous(
+    breaks = c(-1, 0, 1, 2, 3)
+  ) +
+  
+  scale_y_continuous(
+    breaks = c(2.5, 3, 3.5, 4)
+  )
+
+print(Figure3A)
+
+
+############################################################
+# FIGURE 3B: MICROARRAY
+############################################################
+
+Figure3B <- make_bubble_plot(
+  
+  data = GO_Microarray,
+  
+  selected_terms = Microarray_labels,
+  
+  panel = "B",
+  
+  size_breaks = c(2, 2.5, 3, 3.5, 4)
+  
+) +
+  
+  scale_x_continuous(
+    breaks = c(0, 0.5, 1, 1.5)
+  ) +
+  
+  scale_y_continuous(
+    breaks = c(2.5, 2.75, 3)
+  )
+
+print(Figure3B)
+
+
+############################################################
+# CREATE ACCOMPANYING GO TERM TABLES
+############################################################
+
+make_GO_table <- function(data, selected_terms) {
+  
+  # Match selected GO terms to descriptions
+  idx <- match(selected_terms, data$ID)
+  
+  if (anyNA(idx)) {
+    warning("Some selected GO terms are missing.")
+  }
+  
+  table_data <- data.frame(
+    
+    ID = selected_terms[!is.na(idx)],
+    
+    Description = data$Description[idx[!is.na(idx)]]
+    
+  )
+  
+  # Wrap longer pathway descriptions
+  table_data$Description <- vapply(
+    
+    table_data$Description,
+    
+    function(x) {
+      
+      paste(strwrap(x, width = 32), collapse = "\n")
+      
+    },
+    
+    character(1)
+  )
+  
+  # Create formatted table
+  tableGrob(
+    
+    table_data,
+    
+    rows = NULL,
+    
+    theme = ttheme_minimal(
+      
+      base_size = 9,
+      
+      core = list(
+        
+        fg_params = list(
+          hjust = 0,
+          x = 0.02
+        ),
+        
+        bg_params = list(
+          fill = "white",
+          col = NA
+        ),
+        
+        padding = unit(c(1.5, 1.5), "mm")
+      ),
+      
+      colhead = list(
+        
+        fg_params = list(
+          fontface = "bold"
+        ),
+        
+        bg_params = list(
+          fill = "white",
+          col = NA
+        )
+      )
+    )
+  )
+}
+
+
+############################################################
+# TABLE 3A: RNA-seq
+############################################################
+
+Table3A <- make_GO_table(
+  
+  GO_RNAseq,
+  
+  RNAseq_labels
+  
+)
+
+
+############################################################
+# TABLE 3B: MICROARRAY
+############################################################
+
+Table3B <- make_GO_table(
+  
+  GO_Microarray,
+  
+  Microarray_labels
+  
+)
 
